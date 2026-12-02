@@ -39,9 +39,9 @@ aws ecs update-service --cluster rust-ecs-prod --service <service-name> --force-
 ## Rolling back a deployment
 
 To rollback a bad deployment you can run the [`aws-rollback.py`] script (stored
-in the simpleinfra repository) with your [AWS credentials][aws-access] present
-in the shell. The script requires the name of the ECR container image
-repository as its first and only argument:
+in the simpleinfra repository) after [logging into AWS][aws-access] and setting
+`AWS_PROFILE` in the shell. The script requires the name of the ECR container
+image repository as its first and only argument:
 
 ```console
 ./aws-rollback.py <image-repository-name>
