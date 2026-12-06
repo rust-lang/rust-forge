@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This document covers the policy for crates published by the Rust project. This was initially adopted via [RFC 3119](https://github.com/rust-lang/rfcs/pull/3119).
+This document covers the policy for crates published by the Rust project. This was initially adopted via [RFC 3119](https://github.com/rust-lang/rfcs/pull/3119). If you want to learn how to add new `rust-lang` crates, see [Trusted publishing][trusted-publishing].
 
 ## Categories
 
