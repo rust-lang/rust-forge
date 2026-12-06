@@ -101,17 +101,4 @@ If "transitively intentional" crates are being deprecated care should be taken t
 
 Transitions between the other types can be made at will since they explicitly and clearly state their lack of a strong stability/maintenance guarantee.
 
-
-## Applying this to existing crates
-
-An audit should be performed on all existing potentially "official" crates, collecting them in a list and roughly determining what their team and category should be.
-
-Once we have this list, we can approach teams with lists of crates and request that they verify that the categorization is accurate. In the case of some crates this might take some time as the team may need to work out what their intentions are with a particular crate.
-
-Then, working with the teams, we make these changes to their documentation. We also make sure all crates have the appropriate `rust-lang/teamname` github owner, and remove personal accounts from the owners list.
-
-For crates that are in direct use by a lot of the wider community, if we end up categorizing them as anything other than "intentional artifact", there should be an attempt to announce this "change" to the community. While there was no formal commitment made in case of these crates, the vague sense of officialness may have made people believe there was, and we should at least try to rectify this so that people are not continually misled. Whether or not this needs to be done, and how, can be figured out by the individual teams.
-
-A large part of this work can be parallelized; and it does not need to occur all at once.
-
 [trusted-publishing]: ../infra/docs/trusted-publishing.md
