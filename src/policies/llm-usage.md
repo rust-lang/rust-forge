@@ -293,6 +293,7 @@ The policies marked with a 🔨 follow the same guidelines as the code of conduc
 Violations will first result in a warning, and repeated violations may result in a ban.
 - 🔨 Violations of the "Be honest" section
 - 🔨 "Sufficiently low-quality spam" PRs (see above)
+- 🔨 Harassing contributors for using an LLM (see below)
 
 Other violations are left up to the discretion of reviewers and moderators.
 For minor violations we recommend telling the author that we can't review the PR until it complies with the policy, with pointers to exactly what they need to do.
