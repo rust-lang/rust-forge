@@ -45,11 +45,11 @@ Even small typos or grammar mistakes can make you seem more human, and people co
 See also [our LLM policy](https://forge.rust-lang.org/policies/llm-usage.html).
 
 If you want to contribute substantial changes, we suggest first contacting the team relevant to
-these changes. Each teams has their own preferred workflow, please follow the recommended path in
+these changes. Each team has their own preferred workflow, please follow the recommended path in
 order to have a prior discussion and team buy-in:
 - Compiler team: a Major Change Proposal (MCP) or a Request For Comment (RFC) (read more [here][mcp-or-rfc-compiler])
 - Rustdoc team: Contact the team on their [Zulip channel][rustdoc-zulip]
-- Library team: open an API Change proposal (ACP) on [GitHub][acp-libs] or reach out the team [on Zulip][acp-zulip] (read more [here][libs-docs])
+- Library team: open an API Change proposal (ACP) on [GitHub][acp-libs] or reach out to the team [on Zulip][acp-zulip] (read more [here][libs-docs])
 - Bootstrap team: ask in the team [Zulip channel][t-bootstrap-zulip]
 
 In case of doubt, feel free to ask on [Zulip][rust-zulip].
@@ -154,12 +154,12 @@ The Rust Project participates in the [Google Summer of Code][gsoc] (GSoC) mentor
 ### Etiquette
 
 We know that starting contributing in a FOSS[^1] project could be confusing at times and we want
-both contributors and reviewers have the best possible experience when collaborating in our project.
+both contributors and reviewers to have the best possible experience when collaborating in our project.
 
 To achieve this goal, we want to build trust and respect of each other's time and efforts.
 
 Our recommendation is to follow these simple guidelines:
-- Start small. A big ball of code as first contribution does not help to build trust
+- Start small. A big ball of code as a first contribution does not help to build trust
 - The work you submit is your own, meaning that you fully understand every part of it
 - You take care of checking in detail your work before submitting it - ask questions or signal us (with inline comments or `todo!()`) the parts you're unsure about
 - If you want to fix an issue but have doubts about the design, you're welcome to join our [Zulip][rust-zulip] server and ask for tips
