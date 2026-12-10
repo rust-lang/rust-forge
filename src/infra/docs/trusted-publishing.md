@@ -3,10 +3,13 @@
 [Crates.io Trusted Publishing] lets a GitHub Actions workflow publish a crate
 without storing a long-lived crates.io API token in GitHub Actions secrets.
 
-Trusted Publishing is the recommended way to publish Rust Project crates.
+We use Trusted Publishing to publish all official Rust Project crates.
+These crates are owned by the [`rust-lang-owner`][rust-lang-owner] account.
+If you want to yank or unyank Rust Project crates, see [Crate yanking](../../triagebot/crate-yanking.md).
 
-This page explains how to configure Trusted Publishing in Rust Project
-repositories using the [`rust-lang/team`] repository and describes the
+This page explains how to add a new Rust Project crate and
+configure Trusted Publishing in Rust Project
+repositories using the [`rust-lang/team`] repository. It also describes the
 most common publishing patterns.
 
 <div class="warning">
@@ -17,18 +20,28 @@ the instructions in the [crates.io Trusted Publishing] documentation instead.
 
 </div>
 
-## 1. Set crate ownership
+[rust-lang-owner]: https://crates.io/users/rust-lang-owner
 
-Make sure the crates you want to manage with Trusted Publishing are owned by the
-[rust-lang-owner](https://crates.io/users/rust-lang-owner) account.
-If they aren't, invite that account as an owner and ask in the `#t-infra` Zulip
-channel to accept the invitation.
+## 1. Publish a first version of the crate
 
-## 2. Configure the team repository
+Due to technical limitations, the creation (first publish) of a crate cannot be
+performed via Trusted Publishing at this moment. You thus first have to publish
+the crate manually via your crates.io account.
 
-Add a `[[crates-io]]` section to your
-[repository TOML file](https://github.com/rust-lang/team/tree/main/repos), as
-described in the
+## 2. Set crate ownership
+
+After the crate is published, invite the [rust-lang-owner] account to own it.
+
+You can do that either using `cargo owner --add rust-lang-owner` or manually
+through the crates.io website.
+
+## 3. Configure the team repository
+
+Add the crate to a `[[crates-io]]` section of the
+[repository TOML file](https://github.com/rust-lang/team/tree/main/repos) from
+where will the crate be published.
+
+If there is no such section, then create it, as described in the
 [crates.io crate management docs](https://github.com/rust-lang/team/blob/main/docs/toml-schema.md#cratesio-crate-management).
 
 Make sure the environment referenced by `publish-environment` is also defined.
@@ -63,7 +76,7 @@ then the environment should allow the workflow to run on the same tags pushes:
 tags = ["v*"]
 ```
 
-## 3. Write the GitHub Actions workflow
+## 4. Write the GitHub Actions workflow
 
 Every workflow that publishes to crates.io through Trusted Publishing needs:
 
@@ -74,7 +87,7 @@ Every workflow that publishes to crates.io through Trusted Publishing needs:
 You can use one of the following approaches to publish your crate with GitHub
 Actions.
 
-### 3a. Publish using cargo
+### 4a. Publish using cargo
 
 Use this approach if you want to use the [crates-io-auth-action] and run
 `cargo publish` directly in the workflow.
@@ -128,13 +141,27 @@ Note that you can trigger this workflow from other GitHub events, such as:
     workflow_dispatch:
   ```
 
-### 3b. release-plz from the default branch
+### 4b. release-plz from the default branch
 
 If you want more automation, instead of running `cargo publish` directly in the
 workflow, check out [release-plz].
 
 You can find examples of `release-plz` in Rust Project repositories by using
 [this GitHub search](https://github.com/search?q=org%3Arust-lang+AND+%28path%3A*.yml+OR+path%3A*.yaml%29++release-plz%2Faction%40&type=code).
+
+### 5. Wait for the team PR to be merged
+
+Once the `team` pull request that you opened in step 3 is merged, the `rust-lang-owner`
+invite will be automatically accepted, and your crate will be managed by Trusted Publishing
+from now on.
+
+Note that you will not be an owner of the crate on crates.io, the crate will be owned only by
+`rust-lang-owner`. If you want to yank or unyank the crate, see [Crate yanking](../../triagebot/crate-yanking.md).
+
+<div class="warning">
+Crates.io ownership invites only last for 30 days. Make sure that the `team` PR is merged within
+30 days of you inviting the `rust-lang-owner` account. Otherwise you will have to invite it again.
+</div>
 
 [crates.io Trusted Publishing]: https://crates.io/docs/trusted-publishing
 [release-plz]: https://release-plz.ieni.dev/
