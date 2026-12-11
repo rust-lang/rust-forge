@@ -100,6 +100,7 @@ The following are banned.
 - "Mass-spamming" drive-by PRs. If you open dozens of PRs to dozens of repos in a single week, it suggests that you're not putting time and care into each PR. This is the case even if the bug fix is correct.
   - What counts as drive-by spam is up to the discretion of mod team.
   - PRs closed for spam cannot be reopened unless they are rewritten by hand, without use of an LLM.
+  - This clause does not apply to draft PRs, nor to `r? ghost` PRs.
   - 🔨 Sufficiently low-quality spam PRs (LLM descriptions, thousands of lines of diff, etc.) may result in a ban with no previous warning, at the discretion of mod team.
 
 ### ⚠️ Allowed with caveats
