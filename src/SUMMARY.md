@@ -20,6 +20,7 @@
       - [Review queue tracking](triagebot/review-queue-tracking.md)
     - [Backport nomination](./triagebot/backport.md)
     - [Autolabels](./triagebot/autolabels.md)
+    - [Autocomments](./triagebot/autocomments.md)
     - [Behind Upstream](./triagebot/behind-upstream.md)
     - [Canonicalize Issue Links](./triagebot/canonicalize-issue-links.md)
     - [Close](./triagebot/close.md)
