@@ -84,32 +84,50 @@ aws ecs update-service --cluster rust-ecs-prod --service <service-name> --force-
 
 ### Automatic deployments with GitHub Actions
 
-The infrastructure team prepared an action for GitHub Actions that automates
-deployments from CI. To use it, ask a team member to setup AWS credentials in
-your repository, and then add this snippet to your workflow:
-
+You can automatically deploy a Docker image built in CI to ECS using a set of
+GitHub Actions. The concrete setup will depend on how the CI of your project
+is configured, but it can look something like this:
 
 ```yaml
-- name: Build the Docker image
-  run: docker build -t deploy-image .
-
-- name: Deploy to production
-  uses: rust-lang/simpleinfra/github-actions/upload-docker-image@master
+- name: Configure AWS credentials
+  uses: aws-actions/configure-aws-credentials@<version>
   with:
-    image: deploy-image
-    repository: <ecr-repository-name>
-    region: us-west-1
-    redeploy_ecs_cluster: rust-ecs-prod
-    redeploy_ecs_service: <service-name>
-    aws_access_key_id: "${{ secrets.AWS_ACCESS_KEY_ID }}"
-    aws_secret_access_key: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
-  if: github.ref == 'refs/heads/<deploy-branch>'
+    role-to-assume: <aws-role>
+    aws-region: us-west-1
+
+- name: Login to Amazon ECR
+  id: login-ecr
+  uses: aws-actions/amazon-ecr-login@<version>
+
+- uses: docker/setup-buildx-action@<version>
+
+- name: Build and tag the Docker image
+  uses: docker/build-push-action@<version>
+  env:
+    REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+    REPOSITORY: <ecr-repo-name>
+    IMAGE_TAG: latest
+  with:
+    context: .
+    push: true
+    tags: ${{ env.REGISTRY }}/${{ env.REPOSITORY }}:${{ env.IMAGE_TAG }}
+    cache-from: type=gha
+    cache-to: type=gha,mode=max
+
+- name: Kick ECS to deploy new version
+  shell: bash
+  run: |
+    aws ecs update-service --service <service> --cluster rust-ecs-prod --force-new-deployment
+    # Poll every 15 seconds until a successful state has been reached. Fail after 40 failed checks.
+    aws ecs wait services-stable --services <service> --cluster rust-ecs-prod
 ```
 
-Be sure to replace `<ecr-repository-name>`, `<service-name>` and
-`<deploy-branch>` with the correct values for your workflow. Once the workflow
+Be sure to replace `<aws-role>`, `<ecr-repo-name>` and `<service>`
+with the correct values for your workflow. Once the workflow
 changes are merged in the branch you chose for deploys, any future commits
 pushed there will be deployed to the ECS cluster.
+
+You can check out e.g. [rustc-perf](https://github.com/rust-lang/rustc-perf/blob/1d820d755f7dc5aa1ffdce7f87db9ef2be19765e/.github/workflows/deploy.yml#L15)'s config as an example.
 
 [aws-access]: aws-access.md
 [console-access]: aws-access.md#using-the-aws-console
