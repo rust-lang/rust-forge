@@ -1,6 +1,6 @@
 # Autocomments
 
-Auto comments will automatically post comments to GitHub issues and PRs based on the `[autocomment]` configuration in `triagebot.toml`.
+This feature will automatically post comment(s) to GitHub issues and PRs once they are labeled with a certain label. It can be configured with a `[autocomment]` section in `triagebot.toml`.
 
 ## Configuration
 
