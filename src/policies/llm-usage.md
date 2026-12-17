@@ -97,6 +97,11 @@ The following are banned.
   but they may not have a policy that an LLM review substitutes for a human review.
     - ℹ️ See "review bots" in ⚠️ below.
     - ℹ️ An LLM review does not substitute for self-review. Authors are expected to review their own code before posting and after each change.
+- "Mass-spamming" drive-by PRs. If you open dozens of PRs to dozens of repos in a single week, it suggests that you're not putting time and care into each PR. This is the case even if the bug fix is correct.
+  - What counts as drive-by spam is up to the discretion of mod team.
+  - PRs closed for spam cannot be reopened unless they are rewritten by hand, without use of an LLM.
+  - This clause does not apply to draft PRs, nor to `r? ghost` PRs.
+  - 🔨 Sufficiently low-quality spam PRs (LLM descriptions, thousands of lines of diff, etc.) may result in a ban with no previous warning, at the discretion of mod team.
 
 ### ⚠️ Allowed with caveats
 These uses are allowed on a case-by-case basis, under the rules below.
@@ -284,9 +289,12 @@ Don't try to hide it.
 Deliberately misrepresenting your use of LLMs is not welcome and [may result in moderation action](https://rust-lang.org/policies/code-of-conduct/#moderation).
 
 #### Penalties
+
 The policies marked with a 🔨 follow the same guidelines as the code of conduct:
 Violations will first result in a warning, and repeated violations may result in a ban.
 - 🔨 Violations of the "Be honest" section
+- 🔨 "Sufficiently low-quality spam" PRs (see above)
+- 🔨 Harassing contributors for using an LLM (see below)
 
 Other violations are left up to the discretion of reviewers and moderators.
 For minor violations we recommend telling the author that we can't review the PR until it complies with the policy, with pointers to exactly what they need to do.
