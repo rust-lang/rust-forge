@@ -221,6 +221,7 @@ Currently, the following repositories have adopted this policy:
 - [`rust-lang/cargo`](https://github.com/rust-lang/cargo)
 - [`rust-lang/rust-clippy`](https://github.com/rust-lang/rust-clippy)
 - [`rust-lang/rustfmt`](https://github.com/rust-lang/rustfmt)
+- [`rust-lang/triagebot`](https://github.com/rust-lang/triagebot)
 
 The following are not in scope and are free to set their own policies:
 - Other repositories in `rust-lang`
