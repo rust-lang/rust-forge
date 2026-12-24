@@ -53,7 +53,7 @@ Being promoted to member implies a number of privileges:
 It also implies some obligations (in some cases, optional obligations):
 
 - Members will be asked if they wish to be added to the reviewer rotation.
-- Members may take part in various other maintainer activities to help the team.
+- Members may take part in various other [maintainer activities][maintainer-activity] to help the team.
 - Members are held to a higher standard than ordinary folk when it comes to the [Code of Conduct][CoC].
 
 [listed]: https://www.rust-lang.org/governance/teams/compiler
@@ -76,13 +76,15 @@ Once you're a member of the compiler team, a number of events will happen:
   to mailing lists work. It's a very low-volume mailing list (maybe a few emails per year), it's a
   way to communicate things to all contributors. We will not send you spam from this address.
 
+[maintainer-activity]: https://rust-lang.github.io/rfcs/3599-compiler-team-reorganisation.html#maintenance-activities
+
 ## Maintainers
 After being a compiler team member for a year, members can request or be asked to become a
 **compiler team maintainer**. This implies that they are not only a regular contributor, but are
 actively helping to shape the direction of the team or some part of the compiler (or multiple
 parts).
 
-- Compiler team maintainers are expected to participate in at least one maintenance activities.
+- Compiler team maintainers are expected to participate in at least one [maintenance activity][maintainer-activity].
 - Compiler team maintainers are identified with the "Maintainer" role on the rust-lang website.
 
 ## How promotion decisions are made
