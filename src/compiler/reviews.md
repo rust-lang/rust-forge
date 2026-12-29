@@ -386,11 +386,16 @@ Please include a temporary regression test in a separate commit to check that th
 actually addressed by the revert commit. In a reland, this temporary regression test can be
 adapted or removed following improved test coverage as suitable.
 
-If you have r+ privileges, you can self-approve a revert **if** the revert is clean and is unlikely
-to cause new regressions on its own, make sure the revert is not a case of "the cure is worse
+If you have r+ privileges, you can self-approve a revert **if** the revert is *clean* and unlikely
+to cause new regressions on its own. Make sure the revert is not a case of "the cure is worse
 than the poison". If non-trivial, please wait for a review -- from the original reviewer or from
 another compiler reviewer via `r? compiler`. You can ask in `#t-compiler` if the matter is more
 urgent.
+
+A revert is *clean* if it only undoes the changes of the reverted PR, as well as optionally 
+add trivial regression tests in a separate commit. If regression tests are not included 
+in the clean revert, then any issues fixed by the revert should be labeled `E-needs-test`
+while remaining open, so that they can be closed when tests are added.
 
 Generally speaking, reverts should have elevated priority and match the `rollup` status of the PR
 they are reverting. If a non-rollup PR is shown to have no impact on performance, it can be marked
