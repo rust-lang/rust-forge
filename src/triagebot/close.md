@@ -14,6 +14,9 @@ This will immediately close the issue or PR.
 
 ## Configuration
 
+> [!NOTE]
+> This feature is [enabled by default](https://github.com/rust-lang/triagebot/blob/master/rust-lang.triagebot.toml) in the rust-lang organization.
+
 This feature is enabled on a repository by having a `[close]` table in `triagebot.toml`:
 
 ```toml
